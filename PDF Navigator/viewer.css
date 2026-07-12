@@ -1,0 +1,111 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #525659;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #222;
+}
+
+#toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #323639;
+  color: #fff;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+#title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#controls button {
+  background: #4a4e51;
+  color: #fff;
+  border: 1px solid #666;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#controls button:hover { background: #5a5e61; }
+
+#counter {
+  min-width: 60px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#hint {
+  color: #bbb;
+  font-size: 12px;
+}
+
+#status {
+  text-align: center;
+  color: #eee;
+  padding: 40px 0;
+}
+
+#status.hidden { display: none; }
+
+#viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0 60px;
+}
+
+.page {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.page canvas {
+  display: block;
+}
+
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  opacity: 1;
+}
+
+.textLayer span,
+.textLayer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0 0;
+}
+
+/* Non-sentence text stays selectable but invisible, matching the PDF underneath */
+.textLayer .sentence-span {
+  border-radius: 2px;
+}
+
+.textLayer .active-sentence {
+  background: rgba(255, 210, 0, 0.55);
+  outline: 2px solid rgba(255, 170, 0, 0.9);
+}
